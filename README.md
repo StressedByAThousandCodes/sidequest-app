@@ -1,56 +1,72 @@
-# Welcome to your Expo app 👋
+# SideQuest App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Mobile app for SideQuest, a free app that turns the real world into a game map. The whole map starts hidden, and entering an area reveals it.
 
-## Get started
+Built with Expo (React Native, TypeScript) and Expo Router. The backend lives in the `sidequest-api` repository.
 
-1. Install dependencies
+## Structure
 
-   ```bash
+```
+src/
+  app/                Screens and layout only (Expo Router)
+  features/
+    auth/             Sign-in: API calls, auth state, login screen
+    map/              Map and fog overlay
+    exploration/      Location tracking and area unlocking
+    stats/            Progress and stats
+  shared/
+    components/       Reusable UI
+    lib/              Helpers such as config
+```
+
+The feature folders mirror the backend modules.
+
+## Requirements
+
+- Node.js (current LTS)
+- A free Expo account, signed in on both your computer (`npx expo login`) and the Expo Go app on your phone
+- The SideQuest API running (see the `sidequest-api` README)
+
+## First-time setup
+
+1. Install dependencies:
+
+   ```
    npm install
    ```
 
-2. Start the app
+2. Tell the app where the API is. Copy `.env.example` to `.env.local` and put your computer's address in it. On a Mac, find it with `ipconfig getifaddr en0`. Your phone and computer must be on the same Wi-Fi network.
 
-   ```bash
-   npx expo start
+   ```
+   cp .env.example .env.local
    ```
 
-In the output, you'll find options to open the app in a
+   `.env.local` is ignored by Git. If your Wi-Fi network changes, your address changes too, so update this one line.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Run
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+1. Start the API so your phone can reach it (from the `sidequest-api` folder):
 
-## Get a fresh project
+   ```
+   dotnet run --project src/SideQuest.Api --urls http://0.0.0.0:5066
+   ```
 
-When you're ready, run:
+2. Start the app. The `--clear` flag makes Expo re-read `.env.local`:
 
-```bash
-npm run reset-project
+   ```
+   npx expo start --clear
+   ```
+
+3. Scan the QR code with Expo Go on your phone.
+
+## Check types
+
+```
+npx tsc --noEmit
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Notes
 
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Sign-in is **development only**: you type a name and the API signs you in without verifying a token. Real Apple and Google sign-in will replace it.
+- Expo Go shows Apple Maps on iPhone. Google Maps and background location need a development build, which comes later.
+- Development has been done on iPhone only so far.
